@@ -11,9 +11,9 @@ class Mediawiki < Formula
   end
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/mediawiki-1.45.6"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "2f2f87659a0989b0d1cb8f7cdfb0df5864464c9b014e11ccae6c50d2c1003875"
-    sha256 cellar: :any,                 x86_64_linux: "777309b30032a30c3d9c02dc777eafd43aa813f0b217fdf3b66df78db0f2fefe"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/mediawiki-1.45.8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "d60e977411ff3e0f412cbc59c3c9d4139fe553c7088bbb5ec6be7e4a7ee137a3"
+    sha256 cellar: :any,                 x86_64_linux: "8924e04beffbc84c339a2f34a2122a9dea460de93e15657889541f00d2aa38fa"
   end
 
   depends_on "autoconf" => :build
