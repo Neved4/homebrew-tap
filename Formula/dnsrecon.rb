@@ -3,8 +3,8 @@ class Dnsrecon < Formula
 
   desc "DNS enumeration and reconnaissance tool"
   homepage "https://github.com/darkoperator/dnsrecon"
-  url "https://github.com/darkoperator/dnsrecon/archive/refs/tags/1.6.3.tar.gz"
-  sha256 "7f7e230bb3fae959ff37ac19d1c1deea25089ac6a1bbbbf3b4e26e78ed96bd7a"
+  url "https://github.com/darkoperator/dnsrecon/archive/refs/tags/1.7.0.tar.gz"
+  sha256 "e62d56e6976b115a78656eedb7e8b96bb25b0a255a1084dfc446dd412b0de2bc"
   license "GPL-2.0-only"
   head "https://github.com/darkoperator/dnsrecon.git", branch: "master"
 
@@ -187,6 +187,14 @@ class Dnsrecon < Formula
   end
 
   def install
+    ["dnsrecon/cli.py", "dnsrecon/lib/dnshelper.py"].each do |path|
+      inreplace path do |s|
+        s.inreplace_string = s.inreplace_string.gsub(/^(\s*except) ([A-Za-z_][\w.]*(?:, [A-Za-z_][\w.]*)+):$/) do
+          "#{Regexp.last_match(1)} (#{Regexp.last_match(2)}):"
+        end
+      end
+    end
+
     virtualenv_install_with_resources
   end
 
