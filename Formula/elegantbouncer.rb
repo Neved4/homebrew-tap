@@ -27,7 +27,8 @@ class Elegantbouncer < Formula
   end
 
   test do
-    desired_output_version = "elegantbouncer #{version.to_s.split("_").first}"
+    output_version = version.to_s.split("_", 2).first
+    desired_output_version = "elegantbouncer #{output_version}"
     assert_equal desired_output_version, shell_output("#{bin}/elegantbouncer --version").strip
 
     desired_output_sha3 = "58ef9dc603da1b6e3829a160c5a9b0c3f4ef3622e1787a80ab2b59a784348d35"
