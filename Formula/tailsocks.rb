@@ -7,9 +7,9 @@ class Tailsocks < Formula
   head "https://github.com/ItalyPaleAle/tailsocks.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/tailsocks-1.6.5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "e80b0ab8f970e1e0e01e2d690c9cc8944aac81b2eb54bc5af7a3f4f05a14fd9e"
-    sha256 cellar: :any,                 x86_64_linux: "b5542d09e8898e65d24a0548f1ad272b52b759b78b68ddc8ac5f81825a1e3d56"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/tailsocks-1.8.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "2002271ff413fbbacf951329d012f444a3328ed0ed414ec4dd73ae5c6c1f9195"
+    sha256 cellar: :any,                 x86_64_linux: "3d79ad893b45eed9977f0e7d97b313841a7a134826fe3f5799a9b358dd24a915"
   end
 
   depends_on "go" => :build
