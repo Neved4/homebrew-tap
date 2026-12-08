@@ -7,9 +7,9 @@ class PackerTmp < Formula
   head "https://github.com/hashicorp/packer.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/packer-tmp-1.16.2"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "67c6d52246ce4c37f4c098c409e93e9b716489517e27684920359dd7a8ac57f9"
-    sha256 cellar: :any,                 x86_64_linux: "8b305fae5aaad5d90bf6766f8a20eff67010ac24a37544970b1efac3f5098033"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/packer-tmp-1.16.3"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "33ce4d982b2d3d2f6835e54beb754c1c5f848dd398d02902e22ca67bb97869af"
+    sha256 cellar: :any,                 x86_64_linux: "f17267ef6ac7dd034bf2f634f72a9d550ab1e9dddd001e04919e856f5ac1018c"
   end
 
   depends_on "go" => :build
