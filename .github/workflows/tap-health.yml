@@ -75,7 +75,8 @@ jobs:
             name="${path##*/}"
             name="${name%.rb}"
             case "$name" in
-              withjava|runtimebrowser) continue ;;
+              # lofloccus is rate-limited and nfov's upstream repository is archived.
+              withjava|runtimebrowser|lofloccus|nfov) continue ;;
             esac
             packages+=("Neved4/tap/$name")
           done < <(find "${roots[@]}" -type f -name '*.rb' -print)
