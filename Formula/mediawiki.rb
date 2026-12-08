@@ -39,48 +39,6 @@ class Mediawiki < Formula
     rm_r lua_binaries if lua_binaries.exist?
     system formula_opt_bin("composer")/"composer", "dump-autoload",
       "--no-dev", "--optimize", "--working-dir=#{pkgshare}"
-    build_apcu
-    write_mediawiki_nginx_config
-    write_mediawiki_server
-    (bin/"mediawiki").write_env_script libexec/"mediawiki-server",
-      MW_DATA_DIR:              var/"mediawiki",
-      MEDIAWIKI_NGINX:          formula_opt_bin("nginx")/"nginx",
-      MEDIAWIKI_NGINX_TEMPLATE: libexec/"mediawiki-nginx.conf.template"
-  end
-
-  post_install_steps do
-    unless_path_exists "mediawiki/index.php", base: :var do
-      mkdir_p "mediawiki", base: :var
-      run "/bin/sh", args: ["-c", "cp -R {{pkgshare}}/. {{var}}/mediawiki/"]
-    end
-  end
-
-  service do
-    run [opt_bin/"mediawiki", "8080", "127.0.0.1"]
-    keep_alive true
-    log_path var/"log/mediawiki.log"
-    error_log_path var/"log/mediawiki.log"
-  end
-
-  def caveats
-    <<~EOS
-      Start a local MediaWiki server:
-        mediawiki 8080 127.0.0.1
-
-      Then visit:
-        http://127.0.0.1:8080/mw-config/index.php
-
-      Database setup notes:
-      - Start DB separately: brew services start mariadb (or run mariadbd-safe manually).
-      - Ensure DB/user exist and grants are correct for MediaWiki.
-      - In installer: host 127.0.0.1, port 3306.
-
-      Default data directory:
-        #{var}/mediawiki
-    EOS
-  end
-
-  def build_apcu
     resource("apcu").stage do
       source_dir = Dir["*"].find { |entry| (Pathname(entry)/"config.m4").exist? } || "."
       cd source_dir do
@@ -90,9 +48,6 @@ class Mediawiki < Formula
         (libexec/"extensions").install "modules/apcu.so"
       end
     end
-  end
-
-  def write_mediawiki_nginx_config
     (libexec/"mediawiki-nginx.conf.template").write <<~NGINX
       worker_processes 1;
       events {
@@ -129,9 +84,6 @@ class Mediawiki < Formula
           }
       }
     NGINX
-  end
-
-  def write_mediawiki_server
     (libexec/"mediawiki-server").write <<~SH
       #!/bin/sh
       set -eu
@@ -180,6 +132,42 @@ class Mediawiki < Formula
       wait "${nginx_pid}"
     SH
     chmod 0755, libexec/"mediawiki-server"
+    (bin/"mediawiki").write_env_script libexec/"mediawiki-server",
+      MW_DATA_DIR:              var/"mediawiki",
+      MEDIAWIKI_NGINX:          formula_opt_bin("nginx")/"nginx",
+      MEDIAWIKI_NGINX_TEMPLATE: libexec/"mediawiki-nginx.conf.template"
+  end
+
+  post_install_steps do
+    unless_path_exists "mediawiki/index.php", base: :var do
+      mkdir_p "mediawiki", base: :var
+      run "/bin/sh", args: ["-c", "cp -R {{pkgshare}}/. {{var}}/mediawiki/"]
+    end
+  end
+
+  service do
+    run [opt_bin/"mediawiki", "8080", "127.0.0.1"]
+    keep_alive true
+    log_path var/"log/mediawiki.log"
+    error_log_path var/"log/mediawiki.log"
+  end
+
+  def caveats
+    <<~EOS
+      Start a local MediaWiki server:
+        mediawiki 8080 127.0.0.1
+
+      Then visit:
+        http://127.0.0.1:8080/mw-config/index.php
+
+      Database setup notes:
+      - Start DB separately: brew services start mariadb (or run mariadbd-safe manually).
+      - Ensure DB/user exist and grants are correct for MediaWiki.
+      - In installer: host 127.0.0.1, port 3306.
+
+      Default data directory:
+        #{var}/mediawiki
+    EOS
   end
 
   test do

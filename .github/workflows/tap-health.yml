@@ -19,7 +19,7 @@ jobs:
       - name: Trust tap
         run: |
           brew trust --tap Neved4/homebrew-tap
-          if brew tap | grep -qx aws/tap; then
+          if [[ " $(brew tap) " == *" aws/tap "* ]]; then
             brew trust --tap aws/tap
           fi
 
