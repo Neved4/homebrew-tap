@@ -1,8 +1,8 @@
 class WeechatLite < Formula
   desc "Extensible IRC client without spell checking"
   homepage "https://weechat.org/"
-  url "https://weechat.org/files/src/weechat-4.10.2.tar.xz"
-  sha256 "6fcd05f350c808a4206d6951af36a9eec11b145b6a1a2a8a2b29dd3502e07022"
+  url "https://weechat.org/files/src/weechat-4.10.5.tar.xz"
+  sha256 "1ad22c0ede147d952cf9eaa35a61c2327b05fb3d90b295234392559cb2f866ad"
   license "GPL-3.0-or-later"
   head "https://github.com/weechat/weechat.git", branch: "main"
 
