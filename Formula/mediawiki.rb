@@ -1,8 +1,8 @@
 class Mediawiki < Formula
   desc "Wiki software package written in PHP"
   homepage "https://www.mediawiki.org/"
-  url "https://releases.wikimedia.org/mediawiki/1.45/mediawiki-1.45.6.tar.gz"
-  sha256 "d7120634cb03de6910c56f47f064ae60575599aed529794db543a38f60108a9e"
+  url "https://releases.wikimedia.org/mediawiki/1.45/mediawiki-1.45.8.tar.gz"
+  sha256 "7d5cbfa2697be48a5bfa2cda6c6293a965406dd0fbe93abcb850c5e1e1568164"
   license "GPL-2.0-or-later"
 
   livecheck do
@@ -42,6 +42,30 @@ class Mediawiki < Formula
     resource("apcu").stage do
       source_dir = Dir["*"].find { |entry| (Pathname(entry)/"config.m4").exist? } || "."
       cd source_dir do
+        inreplace "apc.c" do |s|
+          s.gsub!(%r{^/\* console display functions \*/\n#define APC_PRINT_FUNCTION.*?^#endif\n\n}m, "")
+        end
+        inreplace %w[apc_cache.h apc_iterator.c apc_iterator.h], "XtOffsetOf", "offsetof"
+        inreplace "apc_persist.c", "EMPTY_SWITCH_DEFAULT_CASE()", "default: ZEND_UNREACHABLE();"
+        inreplace "apc.h" do |s|
+          s.gsub!(<<~EOS, <<~EOS)
+            PHP_APCU_API void apc_error(const char *format, ...) ZEND_ATTRIBUTE_FORMAT(printf, 1, 2);
+            PHP_APCU_API void apc_warning(const char *format, ...) ZEND_ATTRIBUTE_FORMAT(printf, 1, 2);
+            PHP_APCU_API void apc_notice(const char *format, ...) ZEND_ATTRIBUTE_FORMAT(printf, 1, 2);
+            PHP_APCU_API void apc_debug(const char *format, ...) ZEND_ATTRIBUTE_FORMAT(printf, 1, 2);
+          EOS
+            #define apc_error(...) php_error_docref(NULL, E_ERROR, __VA_ARGS__)
+            #define apc_warning(...) php_error_docref(NULL, E_WARNING, __VA_ARGS__)
+            #define apc_notice(...) php_error_docref(NULL, E_NOTICE, __VA_ARGS__)
+
+            #ifdef APC_DEBUG
+            # define apc_debug(...) php_error_docref(NULL, E_NOTICE, __VA_ARGS__)
+            #else
+            /* if (0) keeps compile-time format checking at zero runtime cost */
+            # define apc_debug(...) do { if (0) php_error_docref(NULL, E_NOTICE, __VA_ARGS__); } while (0)
+            #endif
+          EOS
+        end
         system formula_opt_bin("php")/"phpize"
         system "./configure", "--with-php-config=#{formula_opt_bin("php")}/php-config"
         system "make"
