@@ -1,8 +1,8 @@
 class CodacyAnalysisCli < Formula
   desc "Codacy static analysis CLI"
   homepage "https://github.com/codacy/codacy-analysis-cli"
-  url "https://github.com/codacy/codacy-analysis-cli/releases/download/7.10.5/codacy-analysis-cli-assembly.jar"
-  sha256 "03a4c6157c9d475d460ed79fc84ccea452ca4a6e2ce32969baca4bf3b09baf68"
+  url "https://github.com/codacy/codacy-analysis-cli/releases/download/7.10.7/codacy-analysis-cli-assembly.jar"
+  sha256 "79d6f3d0c88bcdaeb229bedc4ab0e149b5b59c41f0d40fb4a6857b10fff131bd"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -31,6 +31,6 @@ class CodacyAnalysisCli < Formula
   end
 
   test do
-    assert_match "Codacy", shell_output("#{bin}/codacy-analysis-cli --help 2>&1")
+    assert_match "Usage: codacy-analysis-cli", shell_output("#{bin}/codacy-analysis-cli --help 2>&1")
   end
 end
