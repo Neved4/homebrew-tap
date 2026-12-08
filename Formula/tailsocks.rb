@@ -1,8 +1,8 @@
 class Tailsocks < Formula
   desc "Route traffic through Tailscale exit nodes using a local SOCKS5 proxy"
   homepage "https://github.com/ItalyPaleAle/tailsocks"
-  url "https://github.com/ItalyPaleAle/tailsocks/archive/refs/tags/v1.6.5.tar.gz"
-  sha256 "5bdf43d0b9277203ba70d3606a0a8d81eee0872e74f5687ff20382e6703803ad"
+  url "https://github.com/ItalyPaleAle/tailsocks/archive/refs/tags/v1.8.0.tar.gz"
+  sha256 "0a706aaf8114e6bf9760090c385d9c1512fee525bfcde85a5128a1fe379efe4d"
   license "MIT"
   head "https://github.com/ItalyPaleAle/tailsocks.git", branch: "main"
 
