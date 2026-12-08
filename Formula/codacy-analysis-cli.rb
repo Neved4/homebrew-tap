@@ -18,9 +18,9 @@ class CodacyAnalysisCli < Formula
   end
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/codacy-analysis-cli-7.10.5"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "9e8fc82915188e177bd744a6b6126861118d5293c8564bd5be9deac1842a75e6"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "f16455ef24de84b4a85bbadd6b0f1cc5d32c51e3ad2f5a7effff78c02ad2cf58"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/codacy-analysis-cli-7.10.7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "111cdac5b371848ef417d281e9e9eac3765c62032228119082f93f571390b80e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "a39a33ba407e7de877d81f767cd6611e93bc2574b1fa0b77f6d04a073dd2e105"
   end
 
   depends_on "openjdk"
