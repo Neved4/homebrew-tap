@@ -1,9 +1,9 @@
 cask "pear-desktop" do
   arch arm: "-arm64"
 
-  version "3.12.0"
-  sha256 arm:          "1266b1efdf3cd22276b989445ea14f0afd6bc751c26fc0983f24dd527be2f724",
-         intel:        "76e4a859cfbb777ca4383f83455a4ee01a8345356b86f0a91395b9e7dda6a863",
+  version "3.12.1"
+  sha256 arm:          "81392bd1e1dfe56befa7373c4b0a31fe8972cc6bb36edc55aa923dde183bce78",
+         intel:        "573021f8fd8c9fad4c38b65d17de007f6a973ada66aa931a03d8bc028b009ee9",
          arm64_linux:  "0", # workaround for brew bug https://github.com/orgs/Homebrew/discussions/6008, https://github.com/Homebrew/homebrew-cask/issues/205491
          x86_64_linux: "0"
 
