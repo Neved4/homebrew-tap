@@ -9,9 +9,9 @@ class Dnsrecon < Formula
   head "https://github.com/darkoperator/dnsrecon.git", branch: "master"
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/dnsrecon-1.6.3"
-    sha256 cellar: :any, arm64_tahoe:  "ada6043e6fdf25d1760bd572082b387ade1a21b492d311ba842467a889f558c7"
-    sha256 cellar: :any, x86_64_linux: "9a51639e5b3a5931ac428e0cf00d177db00ff42e273025f11ce7f42038063905"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/dnsrecon-1.7.0"
+    sha256 cellar: :any, arm64_tahoe:  "65db1ce5c8df48f5480de8d20026058579a95b437c7d1f72931db27c72de3795"
+    sha256 cellar: :any, x86_64_linux: "522554728db7b723a8aa6766b2c2b332eda018de874514f3e0aa1ee308d81ce2"
   end
 
   depends_on "pkg-config" => :build
