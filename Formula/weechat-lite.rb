@@ -7,9 +7,9 @@ class WeechatLite < Formula
   head "https://github.com/weechat/weechat.git", branch: "main"
 
   bottle do
-    root_url "https://github.com/Neved4/homebrew-tap/releases/download/weechat-lite-4.10.2"
-    sha256 arm64_tahoe:  "ad58b05175be4461fdd1d3fb49de2998a5e760364852b046125fb643a70649cd"
-    sha256 x86_64_linux: "f2b40c4714c79629b0b7f9d366a080a99d531cfb11a2fd434cee37171c72e40f"
+    root_url "https://github.com/Neved4/homebrew-tap/releases/download/weechat-lite-4.10.5"
+    sha256 arm64_tahoe:  "475434d0a2f173f248edb7853dfccc5a29c0052e4a377f57a61e18fc80e09861"
+    sha256 x86_64_linux: "30335063754e049cffec0887dac90f356c13f14ce8effbcfb03e2a30b2554777"
   end
 
   depends_on "asciidoctor" => :build
