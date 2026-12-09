@@ -1,6 +1,6 @@
 cask "cinny" do
-  version "5.0.1"
-  sha256 "923b1cce54396c0829bb33b292f94530fec64056184788c3bc4be6f201f62c34"
+  version "5.0.2"
+  sha256 "c06b51af900f9eb03cecb0d042b8c5dc5b276d5ba7cae2526fc942764dfb68bb"
 
   url "https://github.com/cinnyapp/cinny-desktop/releases/download/v#{version}/Cinny_desktop-universal.app.tar.gz"
   name "cinny"
