@@ -20,6 +20,24 @@ jobs:
         run: |
           git config --global user.name Neved4
           git config --global user.email 63655535+Neved4@users.noreply.github.com
+      - name: Configure coauthor trailer
+        run: |
+          hooks_dir="$RUNNER_TEMP/git-hooks"
+          mkdir -p "$hooks_dir"
+          cat > "$hooks_dir/commit-msg" <<'EOF'
+          #!/bin/sh
+          case "$(git symbolic-ref --quiet --short HEAD)" in
+            bump-*) ;;
+            *) exit 0 ;;
+          esac
+
+          trailer='Co-authored-by: 0risc <148492865+0risc@users.noreply.github.com>'
+          if ! grep -Fqx "$trailer" "$1"; then
+            printf '\n%s\n' "$trailer" >> "$1"
+          fi
+          EOF
+          chmod +x "$hooks_dir/commit-msg"
+          git config --global core.hooksPath "$hooks_dir"
       - name: Autobump formulae
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN || github.token }}
