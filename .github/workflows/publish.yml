@@ -51,7 +51,7 @@ jobs:
 
       - name: Set up git
         id: git_setup
-        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        uses: Homebrew/actions/git-user-config@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
 
       - name: Make release bottle uploads safe to retry
         run: |
