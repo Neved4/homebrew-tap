@@ -95,7 +95,7 @@ jobs:
           subject-path: "${{ steps.pull_bottles.outputs.bottle_path }}/*.tar.gz"
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        uses: Homebrew/actions/git-try-push@8cb84bb24421587dec8b6428eaff69339e71b29c # 2026.12.28.1
         with:
           # setup-homebrew already configures the tap token globally.
           # A local Authorization header would duplicate the global header.
