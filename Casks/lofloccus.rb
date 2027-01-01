@@ -1,6 +1,6 @@
 cask "lofloccus" do
-  version "1.2.4"
-  sha256 "1258e8a89c96a182a010da1c69f428293b58aa22b3e4845a72155822e438bc2b"
+  version "1.4.3"
+  sha256 "6a054d2c3d6f61d7ed4a35554a4505f70d9715cfa081cb1a98fd82f4a9be21d4"
 
   url "https://github.com/TCB13/LoFloccus/releases/download/#{version}/LoFloccus-#{version.dots_to_hyphens}-macOS.zip"
   name "LoFloccus"
