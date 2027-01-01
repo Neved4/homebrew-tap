@@ -1,6 +1,6 @@
 cask "spacestation14" do
-  version "0.40.4"
-  sha256 "137796d8e3dd4be0f500f486e27b3e7a6ec7ea2d37f558551ef0af8a63657db8"
+  version "0.41.1"
+  sha256 "0912279b71271e3ce8c073657638fa5d03a52d0e21e22f0bdfb578749460e980"
 
   url "https://github.com/space-wizards/SS14.Launcher/releases/download/v#{version}/SS14.Launcher_macOS.zip"
   name "Space Station 14 Launcher"
